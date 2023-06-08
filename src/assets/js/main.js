@@ -518,8 +518,9 @@
             16-1. Product Slider One
         --------------------------------------------------------- */
         $('.ltn__product-slider-one-active').slick({
-            arrows: true,
-            dots: false,
+            arrows: false,
+            dots: true,
+            autoplay: true,
             infinite: true,
             speed: 300,
             slidesToShow: 3,
@@ -599,7 +600,7 @@
         --------------------------------------------------------- */
         $('.ltn__product-slider-item-four-active').slick({
             arrows: true,
-            dots: true,
+            dots: false,
             infinite: true,
             speed: 300,
             slidesToShow: 4,
@@ -2072,7 +2073,7 @@
 
     });
 
-    
+
 
 })(jQuery);
 

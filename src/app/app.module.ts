@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { FormsModule } from '@angular/forms';
 import { HomeModule } from './modules/home/home.module';
+import { CoreModule } from './core/core.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -17,6 +18,7 @@ import { HomeModule } from './modules/home/home.module';
     CommonModule,
     FormsModule,
     HomeModule,
+    CoreModule,
   ],
   exports: [],
   providers: [],

@@ -9,6 +9,12 @@ import { GaleryComponent } from './pages/galery/galery.component';
 import { ShopComponent } from './pages/shop/shop.component';
 import { ServiceComponent } from './pages/service/service.component';
 import { ContactComponent } from './pages/contact/contact.component';
+import { SliderAreaComponent } from './components/welcom/slider-area/slider-area.component';
+import { SliderItemComponent } from './components/welcom/slider-item/slider-item.component';
+import { PresentationComponent } from './components/welcom/presentation/presentation.component';
+import { BannerAreaComponent } from './components/welcom/banner-area/banner-area.component';
+import { ProductItemComponent } from './components/shared/product-item/product-item.component';
+import { CategoryComponent } from './components/welcom/category/category.component';
 
 @NgModule({
   declarations: [
@@ -18,6 +24,12 @@ import { ContactComponent } from './pages/contact/contact.component';
     ShopComponent,
     ServiceComponent,
     ContactComponent,
+    SliderAreaComponent,
+    SliderItemComponent,
+    PresentationComponent,
+    BannerAreaComponent,
+    ProductItemComponent,
+    CategoryComponent,
   ],
   imports: [CommonModule, HomeRoutingModule, CoreModule],
 })

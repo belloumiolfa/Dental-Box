@@ -1,3 +1,137 @@
-<app-header></app-header>
-<p>welcom works!</p>
-<app-footer></app-footer>
+<app-slider-area></app-slider-area>
+<app-category></app-category>
+<app-presentation></app-presentation>
+
+<app-banner-area
+  title=""
+  imgSize="img_366_233"
+  sliderType="ltn__product-slider-one-active"
+  [products]="lastProducts"
+></app-banner-area>
+
+<app-banner-area
+  title="Produits populaires"
+  imgSize="img_272_233"
+  sliderType="ltn__product-slider-item-four-active"
+  [products]="popularProducts"
+></app-banner-area>
+
+<app-banner-area
+  title="Derniers produits"
+  imgSize="img_366_233"
+  sliderType="ltn__product-slider-one-active"
+  [products]="lastProducts"
+></app-banner-area>
+
+<div
+  class="ltn__about-us-area section-bg-1 bg-image-left-before pt-115 pb-115"
+  [style.--bgImage]="'url(' + item.urlImg + ')'"
+  style="height: 577.5px"
+>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="about-us-img-wrap about-img-left---"></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="about-us-info-wrap">
+          <div class="section-title-area ltn__section-title-2--- mb-20">
+            <h6
+              class="section-subtitle section-subtitle-2--- ltn__secondary-color"
+            >
+              {{ item.category }}
+            </h6>
+            <h1 class="section-title">
+              {{ item.details }}
+            </h1>
+            <p>
+              {{ item.description }}
+            </p>
+          </div>
+          <ul class="ltn__list-item-half clearfix">
+            <li
+              *ngFor="let product of productsList"
+              (click)="displayProduct(product)"
+              role="button"
+            >
+              <i class="flaticon-home-2"></i>
+              {{ product.name }}
+            </li>
+            <!--  <li>
+              <i class="flaticon-mountain"></i>
+              Soupape respiratoire
+            </li>
+            <li>
+              <i class="flaticon-heart"></i>
+              Filtration à 6 couches
+            </li>
+            <li>
+              <i class="flaticon-secure"></i>
+              Relavable et réutilisable
+            </li> -->
+          </ul>
+          <div class="btn-wrapper animated">
+            <a
+              href="/boutique"
+              class="ltn__secondary-color text-uppercase text-decoration-underline"
+              >Voir les produits</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-banner-area
+  title="Produits tendance"
+  imgSize="img_366_233"
+  sliderType="ltn__product-slider-one-active"
+  [products]="trendProducts"
+></app-banner-area>
+
+<!-- FEATURE AREA START ( Feature - 3) -->
+<div class="ltn__feature-area section-bg-1 mt-90 pt-30 pb-30 mt--65---">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div
+          class="ltn__feature-item-box-wrap ltn__feature-item-box-wrap-2 ltn__border--- section-bg-1"
+        >
+          <div class="ltn__feature-item ltn__feature-item-8 perso">
+            <div class="ltn__feature-icon">
+              <img src="../../assets/img/icons/svg/8-trolley.svg" alt="#" />
+            </div>
+            <div class="ltn__feature-info">
+              <h4>Livraison gratuite</h4>
+              <p>Sur toutes les commandes <br /></p>
+            </div>
+          </div>
+
+          <div class="ltn__feature-item ltn__feature-item-8 perso">
+            <div class="ltn__feature-icon">
+              <img
+                src="../../assets/img/icons/svg/10-credit-card.svg"
+                alt="#"
+              />
+            </div>
+            <div class="ltn__feature-info">
+              <h4>Paiement sécurisé</h4>
+              <p>Paiement à domicile</p>
+            </div>
+          </div>
+          <div class="ltn__feature-item ltn__feature-item-8 perso">
+            <div class="ltn__feature-icon">
+              <img src="../../assets/img/icons/svg/11-gift-card.svg" alt="#" />
+            </div>
+            <div class="ltn__feature-info">
+              <h4>Offre & réduction ici</h4>
+              <p>Sur toutes les commandes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- FEATURE AREA END -->

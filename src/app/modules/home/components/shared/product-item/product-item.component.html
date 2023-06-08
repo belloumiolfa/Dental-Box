@@ -1,0 +1,54 @@
+<div class="product-img">
+  <a href="">
+    <img src="../../../../../../assets/images/products/{{product.img_366_233}}" alt="#" *ngIf="size == 'img_366_233'"/>
+    <img src="../../../../../../assets/images/products/{{product.img_272_233}}" alt="#" *ngIf="size == 'img_272_233'"/>
+    <img src="../../../../../../assets/images/products/{{product.img_474_619}}" alt="#" *ngIf="size == 'img_474_619'"/>
+
+    </a>
+  <!--  <div class="product-badge">
+  <ul>
+    <li class="sale-badge">Nouveau</li>
+  </ul>
+</div> -->
+  <div class="product-hover-action">
+    <ul>
+      <li>
+        <a
+          href="#"
+          title="Quick View"
+          data-bs-toggle="modal"
+          data-bs-target="#Distillateur-LAFOMED"
+        >
+          <i class="far fa-eye"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+<div class="product-info">
+  <div class="product-ratting">
+    <ul>
+      <li>
+        <a href="#"><i class="fas fa-star"></i></a>
+      </li>
+      <li>
+        <a href="#"><i class="fas fa-star"></i></a>
+      </li>
+      <li>
+        <a href="#"><i class="fas fa-star"></i></a>
+      </li>
+      <li>
+        <a href="#"><i class="fas fa-star-half-alt"></i></a>
+      </li>
+      <li>
+        <a href="#"><i class="far fa-star"></i></a>
+      </li>
+    </ul>
+  </div>
+  <h2 class="product-title"><a href="">{{product.name}}</a></h2>
+  <div class="product-price">
+    <span>{{product.price}}</span>
+
+  </div>
+</div>
+
