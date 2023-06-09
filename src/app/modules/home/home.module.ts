@@ -18,6 +18,25 @@ import { CategoryComponent } from './components/welcom/category/category.compone
 import { PreferedSectionComponent } from './components/welcom/prefered-section/prefered-section.component';
 import { StrengthComponent } from './components/welcom/strength/strength.component';
 import { ModalComponent } from './components/shared/modal/modal.component';
+import { DescriptionComponent } from './components/about/description/description.component';
+import { OfferDayComponent } from './components/about/offer-day/offer-day.component';
+import { CaracteristicComponent } from './components/about/caracteristic/caracteristic.component';
+import { QuestionsComponent } from './components/about/questions/questions.component';
+import { WhyUsComponent } from './components/about/why-us/why-us.component';
+import { VideoAreaComponent } from './components/about/video-area/video-area.component';
+import { ProgressBarComponent } from './components/about/progress-bar/progress-bar.component';
+import { CounterUpAreaComponent } from './components/about/counter-up-area/counter-up-area.component';
+import { TestimonialComponent } from './components/about/testimonial/testimonial.component';
+import { FAQAreaComponent } from './components/about/faq-area/faq-area.component';
+import { BlogComponent } from './components/about/blog/blog.component';
+import { ShopOptionsComponent } from './components/shop/shop-options/shop-options.component';
+import { TabContentComponent } from './components/shop/tab-content/tab-content.component';
+import { PaginationComponent } from './components/shop/pagination/pagination.component';
+import { MenuComponent } from './components/shop/menu/menu.component';
+import { PriceFilterComponent } from './components/shop/price-filter/price-filter.component';
+import { TopRatedComponent } from './components/shop/top-rated/top-rated.component';
+import { SearchComponent } from './components/shop/search/search.component';
+import { TagCloudComponent } from './components/shop/tag-cloud/tag-cloud.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +55,25 @@ import { ModalComponent } from './components/shared/modal/modal.component';
     PreferedSectionComponent,
     StrengthComponent,
     ModalComponent,
+    DescriptionComponent,
+    OfferDayComponent,
+    CaracteristicComponent,
+    QuestionsComponent,
+    WhyUsComponent,
+    VideoAreaComponent,
+    ProgressBarComponent,
+    CounterUpAreaComponent,
+    TestimonialComponent,
+    FAQAreaComponent,
+    BlogComponent,
+    ShopOptionsComponent,
+    TabContentComponent,
+    PaginationComponent,
+    MenuComponent,
+    PriceFilterComponent,
+    TopRatedComponent,
+    SearchComponent,
+    TagCloudComponent,
   ],
   imports: [CommonModule, HomeRoutingModule, CoreModule],
 })
