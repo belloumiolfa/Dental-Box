@@ -6,21 +6,28 @@ import { products } from '../../../../shared/fackeData/products';
   templateUrl: './welcom.component.html',
   styleUrls: ['./welcom.component.css'],
 })
-export class WelcomComponent implements OnInit {
-  constructor() {}
-  productsList = products;
-  lastProducts = products.filter((product) => product.last === true);
-  trendProducts = products.filter((product) => product.trend === true);
-  popularProducts = products.filter((product) => product.popular === true);
-  preferedProducts = products.filter((product) => product.prefered === true);
+export class WelcomComponent {
+  //sort table products by name
+  productsList = products.sort((a, b) =>
+    a.name > b.name ? 1 : b.name > a.name ? -1 : 0
+  );
+  // get last products (dernier produits)
+  lastProducts = this.productsList.filter((product) => product.last === true);
 
-  item: any;
+  //get trendy products (produits tendances)
+  trendProducts = this.productsList.filter((product) => product.trend === true);
 
-  displayProduct(product: any) {
-    this.item = product;
-  }
+  //get popular products (produits polulaires )
+  popularProducts = this.productsList.filter(
+    (product) => product.popular === true
+  );
 
-  ngOnInit(): void {
-    this.item = this.preferedProducts[0];
+  //get prefered products (produits préférés )
+  preferedProducts = this.productsList.filter(
+    (product) => product.prefered === true
+  );
+  displayedProduct: any;
+  openModal(product: any) {
+    this.displayedProduct = product;
   }
 }

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-banner-area',
@@ -10,6 +10,12 @@ export class BannerAreaComponent {
   @Input('sliderType') sliderType: String | undefined;
   @Input('title') title: String | undefined;
   @Input('imgSize') imgSize: String | undefined;
+
+  @Output() productEvent = new EventEmitter<any>();
+
+  openModal(product: any) {
+    this.productEvent.emit(product);
+  }
 
   ngOnInit(): void {
     //Called after the constructor, initializing input properties, and the first call to ngOnChanges.

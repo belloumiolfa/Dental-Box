@@ -11,7 +11,7 @@
       <div
         class="ltn__product-item ltn__product-item-3 fixed-height text-left mr-5 ml-5" *ngFor="let product of products "
       >
-        <app-product-item [product]="product" [size]="imgSize"></app-product-item>
+        <app-product-item [product]="product" [size]="imgSize" (productEvent)="openModal($event)"></app-product-item>
       </div>
     </div>
   </div>

@@ -15,6 +15,9 @@ import { PresentationComponent } from './components/welcom/presentation/presenta
 import { BannerAreaComponent } from './components/welcom/banner-area/banner-area.component';
 import { ProductItemComponent } from './components/shared/product-item/product-item.component';
 import { CategoryComponent } from './components/welcom/category/category.component';
+import { PreferedSectionComponent } from './components/welcom/prefered-section/prefered-section.component';
+import { StrengthComponent } from './components/welcom/strength/strength.component';
+import { ModalComponent } from './components/shared/modal/modal.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +33,9 @@ import { CategoryComponent } from './components/welcom/category/category.compone
     BannerAreaComponent,
     ProductItemComponent,
     CategoryComponent,
+    PreferedSectionComponent,
+    StrengthComponent,
+    ModalComponent,
   ],
   imports: [CommonModule, HomeRoutingModule, CoreModule],
 })
