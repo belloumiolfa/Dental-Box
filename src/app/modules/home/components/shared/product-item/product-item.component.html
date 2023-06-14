@@ -1,53 +1,69 @@
 <div class="product-img">
+  <img
+    src="../../../../../../assets/images/products/banner_img/{{
+      product.image
+    }}"
+    alt="#"
+    *ngIf="size == 'banner_img'"
+  />
+  <img
+    src="../../../../../../assets/images/products/item_img/{{ product.image }}"
+    alt="#"
+    *ngIf="size == 'item_img'"
+  />
 
-    <img src="../../../../../../assets/images/products/{{product.banner_img}}" alt="#" *ngIf="size == 'banner_img'"/>
-    <img src="../../../../../../assets/images/products/{{product.item_img}}" alt="#" *ngIf="size == 'item_img'"/>
-
-
-    <div class="product-badge" *ngIf="product.last">
-  <ul>
-    <li class="sale-badge">Nouveau</li>
-  </ul>
-</div>
-  <div class="product-hover-action" *ngIf="product.last || product.trend">
+  <div class="product-badge" *ngIf="product.last">
+    <ul>
+      <li class="sale-badge">Nouveau</li>
+    </ul>
+  </div>
+  <div
+    class="product-hover-action"
+    *ngIf="product.last || product.trend || product.prefered"
+  >
     <ul>
       <li>
         <a
-        href="#"
-        title="Quick View"
-        data-bs-toggle="modal"
-        data-bs-target="#openModal"
-        (click)="openModal(product)"
-      >
-        <i class="far fa-eye"></i>
-      </a>
+          title="Quick View"
+          data-bs-toggle="modal"
+          data-bs-target="#openModal"
+          (click)="openModal(product)"
+        >
+          <i class="far fa-eye"></i>
+        </a>
       </li>
     </ul>
-   </div>
+  </div>
 </div>
-<div class="product-info" >
+<div class="product-info">
   <div class="product-ratting" *ngIf="product.ratting">
     <ul>
       <li>
-        <a href="#"><i class="fas fa-star"></i></a>
+        <a><i class="fas fa-star"></i></a>
       </li>
       <li>
-        <a href="#"><i class="fas fa-star"></i></a>
+        <a><i class="fas fa-star"></i></a>
       </li>
       <li>
-        <a href="#"><i class="fas fa-star"></i></a>
+        <a><i class="fas fa-star"></i></a>
       </li>
       <li>
-        <a href="#"><i class="fas fa-star-half-alt"></i></a>
+        <a><i class="fas fa-star-half-alt"></i></a>
       </li>
       <li>
-        <a href="#"><i class="far fa-star"></i></a>
+        <a><i class="far fa-star"></i></a>
       </li>
     </ul>
   </div>
-  <h2 class="product-title"><a href="">{{product.name}}</a></h2>
+  <h2 class="product-title">
+    <a href="">{{ product.name }}</a>
+  </h2>
+  <h4 class="product-title">
+    <a href="" *ngIf="product.description">{{ product.description }}</a>
+  </h4>
+
   <div class="product-price">
-    <span>{{product.price}}</span>
+    <span>{{ product.price }} DT</span> <br />
+    <span *ngIf="product.quantity">{{ product.quantity }}</span>
   </div>
 </div>
-

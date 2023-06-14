@@ -1,1 +1,48 @@
-<p>tab-content works!</p>
+<div class="tab-pane fade active show">
+  <div class="ltn__product-tab-content-inner {{ displayView }}">
+    <div class="row">
+      <!-- ltn__product-item  -->
+      <div
+        class="{{ displayItem }}"
+        *ngFor="let product of products | slice : (count - 1) * 12 : count * 12"
+      >
+        <div
+          [class]="
+            displayView === 'ltn__product-grid-view'
+              ? ' ltn__product-item ltn__product-item-3  text-center mb-20 fixed-height'
+              : 'ltn__product-item ltn__product-item-3  text-center mb-20'
+          "
+        >
+          <app-product-item
+            [product]="product"
+            [size]="'item_img'"
+            (productEvent)="openModal($event)"
+          ></app-product-item>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ltn__pagination-area text-center">
+    <div class="ltn__pagination">
+      <ul>
+        <li *ngIf="count > 1" (click)="onClick(1)">
+          <a><i class="fas fa-angle-double-left"></i></a>
+        </li>
+        <li
+          *ngFor="let i of pagination(products.length)"
+          [ngClass]="{ active: count == i }"
+          (click)="onClick(i)"
+        >
+          <a>{{ i }}</a>
+        </li>
+
+        <li
+          *ngIf="count < pagination(products.length).length"
+          (click)="onClick(pagination(products.length).length)"
+        >
+          <a><i class="fas fa-angle-double-right"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

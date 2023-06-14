@@ -8,7 +8,9 @@ import { products } from '../../../../shared/fackeData/products';
 })
 export class GaleryComponent implements OnInit {
   //check if we have more then 6 products
-  products = products;
+  products = products.sort((a, b) =>
+    a.name > b.name ? 1 : b.name > a.name ? -1 : 0
+  );
 
   image: any;
   count: number = 1;

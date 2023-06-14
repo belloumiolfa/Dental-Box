@@ -1,27 +1,7 @@
- <div class="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-12">
-        <div class="ltn__breadcrumb-inner row">
-          <h1 class="page-title col-xl-6 col-sm-6 col-6">Boutique</h1>
-          <div class="ltn__breadcrumb-list col-xl-6 col-sm-6 col-6">
-            <ul>
-              <li>
-                <a href="accueil"
-                  ><span class="ltn__secondary-color"
-                    ><i class="fas fa-home"></i
-                  ></span>
-                  Accueil</a
-                >
-              </li>
-              <li>Boutique</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<app-breadcrumb-area
+  [title]="'Boutique'"
+  [subtitle]="'Produits'"
+></app-breadcrumb-area>
 <!-- BREADCRUMB AREA END -->
 
 <!-- PRODUCT DETAILS AREA START -->
@@ -35,376 +15,70 @@
               <div class="ltn__grid-list-tab-menu">
                 <div class="nav">
                   <a
+                    (click)="displaying('liton_product_grid')"
                     class="active show"
                     data-bs-toggle="tab"
                     href="#liton_product_grid"
                     ><i class="fas fa-th-large"></i
                   ></a>
-                  <a data-bs-toggle="tab" href="#liton_product_list"
+                  <a
+                    data-bs-toggle="tab"
+                    href="#liton_product_list"
+                    (click)="displaying('liton_product_list')"
                     ><i class="fas fa-list"></i
                   ></a>
                 </div>
               </div>
             </li>
             <li>
-              <div class="showing-product-number text-right">
-                <span *ngIf="count*12<findCategory(productsList).length"
-                  >Affichage de {{ count * 12 }} à
-                  {{ findCategory(productsList).length }} résultats </span
-                >
-                <span *ngIf="count*12>findCategory(productsList).length"
-                  >Affichage de {{ findCategory(productsList).length }} à
-                  {{ findCategory(productsList).length }} résultats </span
-                >
-              </div>
+              <app-counting
+                [nbr]="count * 12"
+                [total]="products.length"
+              ></app-counting>
             </li>
             <li>
-              <form class="short-by text-center"  [attr.formGroup]="filtersForm">
-                <select class="nice-select" formControlName="selectFilter" (change)="onChange($event)">
-                  <option *ngFor="let filter of filters">{{filter}}</option>
-
-                </select>
-              </form>
+              <app-filter></app-filter>
             </li>
           </ul>
         </div>
+
         <div class="tab-content">
-          <div class="tab-pane fade active show" id="liton_product_grid">
-            <div class="ltn__product-tab-content-inner ltn__product-grid-view">
-              <div class="row">
-                <!-- ltn__product-item  -->
-                <div
-                  class="col-xl-4 col-sm-6 col-6"
-                  *ngFor="
-                    let product of findCategory(productsList)
-                      | slice : (count - 1) * 12 : count * 12
-                  "
-                >
-                  <div
-                    class="ltn__product-item ltn__product-item-3 fixed-height text-center"
-                  >
-                    <div class="product-img">
-                      <a  ><img [src]="product.urlImg" alt="#" /></a>
+          <app-tab-content
+            *ngIf="displayView === 'liton_product_grid'"
+            id="liton_product_grid"
+            [displayView]="'ltn__product-grid-view'"
+            [displayItem]="'col-xl-4 col-sm-6 col-6'"
+            [products]="productsByCategory"
+            (productEvent)="openModal($event)"
+            (countEvent)="counting($event)"
+          ></app-tab-content>
 
-                      <div class="product-hover-action">
-                        <ul style="display: inline-block">
-                          <li>
-                            <a
-                              href="#"
-                              title="Quick View"
-                              data-bs-toggle="modal"
-                              data-bs-target="#openModal"
-                              (click)="openModal(product)"
-                            >
-                              <i class="far fa-eye"></i>
-                            </a>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div class="product-info">
-                      <div class="product-ratting">
-                        <ul>
-                          <li>
-                            <a href="#"><i class="fas fa-star"></i></a>
-                          </li>
-                          <li>
-                            <a href="#"><i class="fas fa-star"></i></a>
-                          </li>
-                          <li>
-                            <a href="#"><i class="fas fa-star"></i></a>
-                          </li>
-                          <li>
-                            <a href="#"><i class="fas fa-star-half-alt"></i></a>
-                          </li>
-                          <li>
-                            <a href="#"><i class="far fa-star"></i></a>
-                          </li>
-                        </ul>
-                      </div>
-                      <h2 class="product-title">
-                        <a href="">{{ product.name }}</a>
-                        <span> {{ product.description }}</span>
-                      </h2>
-                      <div class="product-price">
-                        <span>{{ product.price }} DT</span><br />
-                        <span> {{ product.quantity }}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="tab-pane fade" id="liton_product_list">
-            <div class="ltn__product-tab-content-inner ltn__product-list-view">
-              <div class="row">
-                <!-- ltn__product-item -->
-                <!-- <div
-                  class="col-lg-12"
-                  *ngFor="
-                    let product of findCategory(productsList)
-                      | slice : (count - 1) * 12 : count * 12
-                  "
-                >
-                  <div class="ltn__product-item ltn__product-item-3">
-                    <div class="product-img">
-                      <a href=""><img [src]="product.urlImg" alt="#" /></a>
-                       <div class="product-badge">
-                        <ul>
-                          <li class="sale-badge">Nouveau</li>
-                        </ul>
-                      </div>
-                    </div>
-                    <div class="product-info">
-                      <h2 class="product-title">
-                        <a href="">{{ product.name }}</a>
-                      </h2>
-                      <div class="product-ratting">
-                        <ul>
-                          <li>
-                            <a href="#"><i class="fas fa-star"></i></a>
-                          </li>
-                          <li>
-                            <a href="#"><i class="fas fa-star"></i></a>
-                          </li>
-                          <li>
-                            <a href="#"><i class="fas fa-star"></i></a>
-                          </li>
-                          <li>
-                            <a href="#"><i class="fas fa-star-half-alt"></i></a>
-                          </li>
-                          <li>
-                            <a href="#"><i class="far fa-star"></i></a>
-                          </li>
-                        </ul>
-                      </div>
-                      <div class="product-price">
-                        <span>{{ product.price }} DT</span><br />
-                        <span> {{ product.quantity }}</span>
-                      </div>
-                      <div class="product-brief">
-                        <p>
-                          {{ product.description }}
-                        </p>
-                      </div>
-                      <div class="product-hover-action">
-                        <ul style="display: inline-block">
-                          <li>
-                            <a
-                              href=""
-                              title="Quick View"
-                              data-bs-toggle="modal"
-                              data-bs-target="#openModal"
-                              (click)="openModal(product)"
-                            >
-                              <i class="far fa-eye"></i>
-                            </a>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div> -->
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="ltn__pagination-area text-center">
-          <div class="ltn__pagination">
-            <ul>
-              <li *ngIf="count > 1" (click)="onClick(1)">
-                <a><i class="fas fa-angle-double-left"></i></a>
-              </li>
-              <li
-                *ngFor="let i of pageNumber(findCategory(productsList).length)"
-                [ngClass]="{ active: count == i }"
-                (click)="onClick(i)"
-              >
-                <a>{{ i }}</a>
-              </li>
-
-              <li
-                *ngIf="
-                  count < pageNumber(findCategory(productsList).length).length
-                "
-                (click)="
-                onClick(pageNumber(findCategory(productsList).length).length)
-                "
-              >
-                <a><i class="fas fa-angle-double-right"></i></a>
-              </li>
-            </ul>
-          </div>
+          <app-tab-content
+            *ngIf="displayView === 'liton_product_list'"
+            id="liton_product_list"
+            [displayView]="'ltn__product-list-view'"
+            [displayItem]="'col-xl-12 col-sm-12 col-12'"
+            [products]="productsByCategory"
+            (productEvent)="openModal($event)"
+            (countEvent)="counting($event)"
+          ></app-tab-content>
         </div>
       </div>
       <div class="col-lg-4">
         <aside class="sidebar ltn__shop-sidebar ltn__right-sidebar">
-          <!-- Category Widget -->
-          <div class="widget ltn__menu-widget">
-            <h4 class="ltn__widget-title ltn__widget-title-border">
-              Catégories de Produits
-            </h4>
-            <ul>
-              <li>
-                <a href="biomateriaux"
-                  >Biomatériaux
-                  <span><i class="fas fa-long-arrow-alt-right"></i></span
-                ></a>
-              </li>
-              <li>
-                <a
-                  data-bs-toggle="collapse"
-                  href="#collapseBoutique"
-                  role="button"
-                  aria-expanded="false"
-                  aria-controls="collapseBoutique"
-                >
-                  Instruments & kits
-                </a>
+           <app-menu (categoryEvent)="getCategory($event)"></app-menu>
+           <app-search (searchEvent)="searchObject($event)" [exist]="exist" ></app-search>
 
-                <ul class="collapse" id="collapseBoutique">
-                  <li>
-                    <a href="instruments"
-                      >Instruments
-                      <span><i class="fas fa-long-arrow-alt-right"></i></span
-                    ></a>
-                  </li>
-                  <li>
-                    <a href="kits"
-                      >Kits
-                      <span><i class="fas fa-long-arrow-alt-right"></i></span
-                    ></a>
-                  </li>
-                </ul>
-              </li>
-              <li>
-                <a href="equipements"
-                  >Equipement
-                  <span><i class="fas fa-long-arrow-alt-right"></i></span
-                ></a>
-              </li>
-              <li>
-                <a href="protections"
-                  >Protection
-                  <span><i class="fas fa-long-arrow-alt-right"></i></span
-                ></a>
-              </li>
-              <li>
-                <a href="consommables"
-                  >Consommables
-                  <span><i class="fas fa-long-arrow-alt-right"></i></span
-                ></a>
-              </li>
-            </ul>
-          </div>
-          <!-- Price Filter Widget -->
-          <div class="widget ltn__price-filter-widget">
-            <h4 class="ltn__widget-title ltn__widget-title-border">
-              Filtrer par prix
-            </h4>
-            <div class="price_filter">
-              <div class="price_slider_amount">
-                <input
-                  type="submit"
-                  value="Your range:"
-                  (change)="getPriceRance($event)"
-                />
-                <input
-                  type="text"
-                  class="amount"
-                  name="price"
-                  placeholder="Add Your Price"
-                />
-              </div>
-              <div
-                class="slider-range"
-                #sliderRange
-                (change)="getPriceRance(sliderRange)"
-              ></div>
-            </div>
-          </div>
-          <!-- Top Rated Product Widget -->
-          <div class="widget ltn__top-rated-product-widget">
-            <h4 class="ltn__widget-title ltn__widget-title-border">
-              Produit le mieux noté
-            </h4>
-            <ul>
-              <li *ngFor="let product of findType(productsList, 'populaire')">
-                <div class="top-rated-product-item clearfix">
-                  <div class="top-rated-product-img">
-                    <a href="details-produits"
-                      ><img [src]="product.urlImg" alt="#"
-                    /></a>
-                  </div>
-                  <div class="top-rated-product-info">
-                    <div class="product-ratting">
-                      <ul>
-                        <li>
-                          <a href="#"><i class="fas fa-star"></i></a>
-                        </li>
-                        <li>
-                          <a href="#"><i class="fas fa-star"></i></a>
-                        </li>
-                        <li>
-                          <a href="#"><i class="fas fa-star"></i></a>
-                        </li>
-                        <li>
-                          <a href="#"><i class="fas fa-star"></i></a>
-                        </li>
-                        <li>
-                          <a href="#"><i class="fas fa-star"></i></a>
-                        </li>
-                      </ul>
-                    </div>
-                    <h6>
-                      <a href="">{{ product.name }}</a>
-                      <span> {{ product.description }}</span>
-                    </h6>
+           <app-price-filter></app-price-filter>
+           <app-top-rated [products]="products"></app-top-rated>
+          <app-tag-cloud [products]="products"></app-tag-cloud>
 
-                    <div class="product-price">
-                      <span>{{ product.price }} DT</span><br />
-                      <span> {{ product.quantity }}</span>
-                    </div>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </div>
-          <!-- Search Widget -->
-          <div class="widget ltn__search-widget">
-            <h4 class="ltn__widget-title ltn__widget-title-border">
-              Rechercher des objets
-            </h4>
-            <form action="#">
-              <input
-                type="text"
-                name="search"
-                placeholder="Rechercher votre mot-clé..."
-              />
-              <button type="submit"><i class="fas fa-search"></i></button>
-            </form>
-          </div>
-          <!-- Tagcloud Widget -->
-          <div class="widget ltn__tagcloud-widget">
-            <h4 class="ltn__widget-title ltn__widget-title-border">
-              Tags populaires
-            </h4>
-            <ul>
-              <li *ngFor="let product of findType(productsList, 'populaire')">
-                <a href="#">#{{ product.name }}</a>
-              </li>
-            </ul>
-          </div>
-          <!-- Size Widget -->
 
-          <!-- Color Widget -->
-
-          <!-- Banner Widget -->
-          <div class="widget ltn__banner-widget">
+           <div class="widget ltn__banner-widget">
             <a href=""
-              ><img src="../../../assets/img/banner/banner-2.jpg" alt="#"
+              ><img
+                src="../../../../../assets/images/others/shop-sidbar.png"
+                alt="#"
             /></a>
           </div>
         </aside>
@@ -412,3 +86,4 @@
     </div>
   </div>
 </div>
+<app-modal [displayedProduct]="displayedProduct"></app-modal>

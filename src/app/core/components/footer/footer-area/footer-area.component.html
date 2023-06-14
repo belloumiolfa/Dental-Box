@@ -9,8 +9,8 @@
             </div>
           </div>
           <p>
-            Une société tunisienne spécialisée dans la distribution des
-            produits des chirurgies dentaires.
+            Une société tunisienne spécialisée dans la distribution des produits
+            des chirurgies dentaires.
           </p>
           <div class="footer-address">
             <ul>
@@ -40,7 +40,7 @@
                 <div class="footer-address-info">
                   <p>
                     <a href="mailto:dentalboxtn@gmail.com"
-                      >dentalboxtn@gmail.com</a
+                      >contact@dentalbox.tn</a
                     >
                   </p>
                 </div>
@@ -75,8 +75,8 @@
           <div class="footer-menu">
             <ul>
               <li><a href="apropos">À propos</a></li>
-              <li><a href="boutique">Articles</a></li>
-              <li><a href="map">Emplacements</a></li>
+              <li><a href="produits">Articles</a></li>
+              <li><a href="contact/#map">Emplacements</a></li>
               <li><a href="contact">Contact</a></li>
             </ul>
           </div>
@@ -88,9 +88,20 @@
           <div class="footer-menu">
             <ul>
               <li>
-                <a href="accessoires-médicaux">Accessoires médicaux </a>
+                <a href="/services/vente-equipements"
+                  >Vente d'équipements
+                </a>
               </li>
-              <li><a href="produits-qualifiés">Produits qualifiés</a></li>
+              <li>
+                <a href="/services/consception-guide"
+                  >Conception des guides  </a
+                >
+              </li>
+              <li>
+                <a href="/services/scan-numerique"
+                  >Scan numérique au cabinet.</a
+                >
+              </li>
             </ul>
           </div>
         </div>
@@ -109,11 +120,11 @@
         <div class="footer-widget footer-newsletter-widget">
           <h4 class="footer-title">Newsletter</h4>
           <p>
-            Abonnez-vous à notre newsletter hebdomadaire et recevez des mises
-            à jour par e-mail.
+            Abonnez-vous à notre newsletter dentalbox.tn et recevez des mises à
+            jour par e-mail.
           </p>
           <div class="footer-newsletter">
-            <form action="#">
+            <form [formGroup]="subscribeForm"  (ngSubmit)="onSubmit($event)">
               <input type="email" name="email" placeholder="Email*" />
               <div class="btn-wrapper">
                 <button class="theme-btn-1 btn" type="submit">
@@ -122,10 +133,8 @@
               </div>
             </form>
           </div>
-
         </div>
       </div>
-
     </div>
   </div>
 </div>

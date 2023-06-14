@@ -16,46 +16,44 @@
             <!-- <i class="fas fa-times"></i> -->
           </button>
         </div>
-        <div class="modal-body">
+        <div class="modal-body" *ngIf="product">
           <div class="ltn__quick-view-modal-inner">
             <div class="modal-product-item">
               <div class="row">
                 <div class="col-lg-6 col-12">
                   <div class="modal-product-img">
                     <img
-                      src="../../../../../../assets/images/products/{{
-                        product.modal_img
-                      }}"
-                      alt="#"
+                      src="../../../../../../assets/images/products/modal_img/{{product.image}}"
+                      alt="product.name"
                     />
                   </div>
                 </div>
-                <div class="col-lg-6 col-12">
+                <div class="col-lg-6 col-12 mt-60 mb-20">
                   <div class="modal-product-info">
-                    <div class="product-ratting">
+                    <div class="product-ratting" *ngIf="product.rating!==''">
                       <ul>
                         <li>
-                          <a href="#"><i class="fas fa-star"></i></a>
+                          <a ><i class="fas fa-star"></i></a>
                         </li>
                         <li>
-                          <a href="#"><i class="fas fa-star"></i></a>
+                          <a ><i class="fas fa-star"></i></a>
                         </li>
                         <li>
-                          <a href="#"><i class="fas fa-star"></i></a>
+                          <a ><i class="fas fa-star"></i></a>
                         </li>
                         <li>
-                          <a href="#"><i class="fas fa-star-half-alt"></i></a>
+                          <a ><i class="fas fa-star-half-alt"></i></a>
                         </li>
                         <li>
-                          <a href="#"><i class="far fa-star"></i></a>
+                          <a ><i class="far fa-star"></i></a>
                         </li>
                         <li class="review-total">
-                          <a href="#"> ( 95 Avis )</a>
+                          <a > ( 95 Avis )</a>
                         </li>
                       </ul>
                     </div>
                     <h3>
-                      <a href="">{{ product.name }}</a>
+                      <a >{{ product.name }}</a>
                     </h3>
                     <div class="product-price">
                       <span>{{ product.price }} DT</span><br />
@@ -63,23 +61,19 @@
                     <hr />
                     <div class="modal-product-brief fixed-height-box">
                       <p>
+                        <h4 *ngIf="product.details">
+                          {{product.details}}</h4>
                         <b>Catégorie du produit : </b>{{ product.category }}
                         <br />
                         <b *ngIf="product.quantity !== ''">Qantitée :</b>
                         {{ product.quantity }}
                         <br />
-                        <b *ngIf="product.description">Description : </b
-                        >{{ product.description }}
-                      </p>
 
-                      <p *ngIf="product.details">
-                        Les visuels vous montrent chaque procédure de la
-                        chirurgie implantaire, grâce à des programmes
-                        pré-enregistrés et modifiables. Doté d'un grand écran
-                        pour un affichage plus clair et rend son utilisation
-                        simple avec ou sans gants. De plus, la surface en verre
-                        est facile à nettoyer pour une zone de traitement
-                        sécurisée.
+
+
+                     <p>
+                        <b *ngIf="product.description">Description : </b
+                          >{{ product.description }}
                       </p>
                     </div>
                     <div
@@ -89,10 +83,10 @@
                         <li>
                           <strong>Catégories:</strong>
                           <span>
-                            <a href="#">Parts</a>
-                            <a href="#">Car</a>
-                            <a href="#">Seat</a>
-                            <a href="#">Cover</a>
+                            <a href="produits">Parts</a>
+                            <a href="produits">Car</a>
+                            <a href="produits">Seat</a>
+                            <a href="produits">Cover</a>
                           </span>
                         </li>
                       </ul>
@@ -135,11 +129,11 @@
                         </li>
                       </ul>
                     </div>
-                    <label class="float-end mb-0">
-                      <a class="text-decoration" href="details-produits">
+                   <!--  <label class="float-end mb-0">
+                      <a class="text-decoration" href="produits">
                         <small>Voir les détails</small>
                       </a>
-                    </label>
+                    </label> -->
                   </div>
                 </div>
               </div>

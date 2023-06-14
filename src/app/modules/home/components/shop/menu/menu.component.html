@@ -1,1 +1,57 @@
-<p>menu works!</p>
+<div class="widget ltn__menu-widget mb-20">
+  <h4 class="ltn__widget-title ltn__widget-title-border">
+    Catégories de Produits
+  </h4>
+  <ul>
+    <li role="button" (click)="getCategory('Biomateriaux')">
+      <a
+        >Biomatériaux
+        <span><i class="fas fa-long-arrow-alt-right"></i></span
+      ></a>
+    </li>
+    <li  >
+      <a
+        data-bs-toggle="collapse"
+        href="#collapseBoutique"
+        role="button"
+        aria-expanded="false"
+        aria-controls="collapseBoutique"
+      >
+        Instrument & Kit
+      </a>
+
+      <ul class="collapse" id="collapseBoutique">
+        <li role="button" (click)="getCategory('Instrument')">
+          <a
+            >Instruments
+            <span><i class="fas fa-long-arrow-alt-right"></i></span
+          ></a>
+        </li>
+        <li role="button" (click)="getCategory('Kit')">
+          <a
+            >Kit
+            <span><i class="fas fa-long-arrow-alt-right"></i></span
+          ></a>
+        </li>
+      </ul>
+    </li>
+    <li role="button" (click)="getCategory('Equipement')">
+      <a
+        >Equipement
+        <span><i class="fas fa-long-arrow-alt-right"></i></span
+      ></a>
+    </li>
+    <li role="button" (click)="getCategory('Protection')">
+      <a
+        >Protection
+        <span><i class="fas fa-long-arrow-alt-right"></i></span
+      ></a>
+    </li>
+    <li role="button" (click)="getCategory('Consommable')">
+      <a
+        >Consommable
+        <span><i class="fas fa-long-arrow-alt-right"></i></span
+      ></a>
+    </li>
+  </ul>
+</div>

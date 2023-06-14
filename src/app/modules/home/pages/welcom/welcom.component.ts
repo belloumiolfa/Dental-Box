@@ -30,4 +30,11 @@ export class WelcomComponent {
   openModal(product: any) {
     this.displayedProduct = product;
   }
+
+  category: String = '';
+  getCategory(category: String) {
+    console.log('welcom category componenrts', category);
+
+    //this.category = category;
+  }
 }

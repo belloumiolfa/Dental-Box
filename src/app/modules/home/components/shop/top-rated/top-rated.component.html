@@ -1,1 +1,46 @@
-<p>top-rated works!</p>
+<div class="widget ltn__top-rated-product-widget mb-20">
+  <h4 class="ltn__widget-title ltn__widget-title-border">
+    Produit le mieux noté
+  </h4>
+  <ul>
+    <li *ngFor="let product of productsList ">
+      <div class="top-rated-product-item clearfix">
+        <div class="top-rated-product-img">
+          <a href="details-produits"
+            ><img src="../../../../../../assets/images/products/item_img/{{product.image}}" alt="#"
+          /></a>
+        </div>
+        <div class="top-rated-product-info">
+          <div class="product-ratting">
+            <ul>
+              <li>
+                <a href="#"><i class="fas fa-star"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-star"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-star"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-star"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-star"></i></a>
+              </li>
+            </ul>
+          </div>
+          <h6>
+            <a href="">{{ product.name }}</a>
+            <span> {{ product.description }}</span>
+          </h6>
+
+          <div class="product-price">
+            <span>{{ product.price }} DT</span><br />
+            <span> {{ product.quantity }}</span>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>

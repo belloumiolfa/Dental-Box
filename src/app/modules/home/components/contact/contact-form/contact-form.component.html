@@ -1,0 +1,89 @@
+<div class="ltn__contact-message-area mb-120 mb--100" id="contactForm">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="ltn__form-box contact-form-box box-shadow white-bg">
+          <h4 class="title-2">Envoyer nous un email</h4>
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit($event)">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="input-item input-item-name ltn__custom-icon">
+                  <input
+                    formControlName="name"
+                    type="text"
+                    name="name"
+                    id="name"
+                    placeholder="Entrez votre nom"
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-item input-item-email ltn__custom-icon">
+                  <input
+                    formControlName="email"
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="Entrez l'adresse e-mail"
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-item input-item-subject ltn__custom-icon">
+                  <input
+                    formControlName="subject"
+                    type="text"
+                    name="subject"
+                    id="subject"
+                    placeholder="Entrez le sujet"
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-item input-item-phone ltn__custom-icon">
+                  <input
+                    formControlName="phone"
+                    type="text"
+                    name="phone"
+                    id="phone"
+                    placeholder="Entrez le numéro de téléphone"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="input-item input-item-textarea ltn__custom-icon">
+              <textarea
+                name="message"
+                id="message"
+                formControlName="message"
+                placeholder="Enter message"
+              ></textarea>
+            </div>
+            <p>
+              <label class="input-info-save mb-0"
+                ><input
+                  type="checkbox"
+                  name="agree"
+                  id="agree"
+                  formControlName="agree"
+                />
+                Enregistrez mon nom, mon adresse e-mail et mon site Web dans ce
+                navigateur pour la prochaine fois que je commenterai.</label
+              >
+            </p>
+            <div class="btn-wrapper mt-0">
+              <button
+                class="btn theme-btn-1 btn-effect-1 text-uppercase"
+                type="submit"
+                [disabled]="!contactForm.valid"
+              >
+                Envoyer
+              </button>
+            </div>
+            <p class="form-messege mb-0 mt-20"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

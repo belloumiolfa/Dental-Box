@@ -1,1 +1,15 @@
-<p>search works!</p>
+<div class="widget ltn__search-widget mb-20">
+  <h4 class="ltn__widget-title ltn__widget-title-border">
+    Rechercher des objets
+  </h4>
+  <form [formGroup]="searchForm"  (ngSubmit)="searchObject()">
+    <input
+      type="text"
+      name="search"
+      formControlName="search"
+      placeholder="Rechercher votre mot-clé..."
+    />
+    <button type="submit"><i class="fas fa-search"></i></button>
+  </form>
+  <span *ngIf="!exist"> Produit n'existe pas dans notre boutique</span>
+</div>

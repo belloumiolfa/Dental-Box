@@ -1,0 +1,9 @@
+ <div class="showing-product-number text-right">
+  <span *ngIf="nbr < total"
+    >Affichage de {{ nbr }} à {{ total }} résultats
+  </span>
+  <span *ngIf="nbr > total"
+    >Affichage de {{ total }} à {{ total }} résultats
+  </span>
+</div>
+

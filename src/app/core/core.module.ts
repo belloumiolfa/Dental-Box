@@ -1,6 +1,8 @@
 //import modules
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { BrowserModule } from '@angular/platform-browser';
 
 //import components
 import { HeaderComponent } from './header/header.component';
@@ -29,7 +31,7 @@ import { CopyrightAreaComponent } from './components/footer/copyright-area/copyr
     FooterAreaComponent,
     CopyrightAreaComponent,
   ],
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, BrowserModule],
   exports: [HeaderComponent, FooterComponent],
 })
 export class CoreModule {}

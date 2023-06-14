@@ -1,1 +1,10 @@
-<p>tag-cloud works!</p>
+<div class="widget ltn__tagcloud-widget mb-20">
+  <h4 class="ltn__widget-title ltn__widget-title-border">
+    Tags populaires
+  </h4>
+  <ul>
+    <li *ngFor="let product of productsList ">
+      <a href="#">#{{ product.name }}</a>
+    </li>
+  </ul>
+</div>

@@ -1,1 +1,25 @@
-<p>price-filter works!</p>
+<div class="widget ltn__price-filter-widget mb-20">
+  <h4 class="ltn__widget-title ltn__widget-title-border">
+    Filtrer par prix
+  </h4>
+  <div class="price_filter">
+    <div class="price_slider_amount">
+      <input
+        type="submit"
+        value="Votre gamme:"
+        (change)="getPriceRance($event)"
+      />
+      <input
+        type="text"
+        class="amount"
+        name="price"
+        placeholder="Add Your Price"
+      />
+    </div>
+    <div
+      class="slider-range"
+      #sliderRange
+      (change)="getPriceRance(sliderRange)"
+    ></div>
+  </div>
+</div>
