@@ -1,49 +1,48 @@
 <div
-class="ltn__about-us-area section-bg-1 bg-image-left-before pt-115 pb-115"
-[style.--bgImage]="
-  'url(../../../../../assets/images/products/prefered_img/' + item.image + ')'
-"
-style="height: 577.5px"
->
-<div class="container">
-  <div class="row">
-    <div class="col-lg-6">
-      <div class="about-us-img-wrap about-img-left---"></div>
-    </div>
-    <div class="col-lg-6">
-      <div class="about-us-info-wrap">
-        <div class="section-title-area ltn__section-title-2--- mb-20">
-          <h6
-            class="section-subtitle section-subtitle-2--- ltn__secondary-color"
-          >
-            {{ item.category }}
-          </h6>
-          <h1 class="section-title" style="height: 172px;">
-            {{ item.details }}
-          </h1>
-          <p>
-            {{ item.description }}
-          </p>
-        </div>
-        <ul class="ltn__list-item-half clearfix">
-          <li
-            *ngFor="let product of products"
-            (click)="displayProduct(product)"
-            role="button"
-          >
-            <i class="fa fa-check" aria-hidden="true"></i>
-            {{ product.name }}
-          </li>
-        </ul>
-        <div class="btn-wrapper animated">
-          <a
-            href="/produits"
-            class="ltn__secondary-color text-uppercase text-decoration-underline"
-            >Voir les produits</a
-          >
+  class="ltn__about-us-area section-bg-1 bg-image-left-before pt-115 pb-115 heigth-bloc"
+  [style.--bgImage]="
+    'url(../../../../../assets/images/products/prefered_img/' + item.image + ')'
+  "
+ >
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="about-us-img-wrap about-img-left---"></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="about-us-info-wrap">
+          <div class="section-title-area ltn__section-title-2--- mb-20">
+            <h6
+              class="section-subtitle section-subtitle-2--- ltn__secondary-color"
+            >
+              {{ item.category }}
+            </h6>
+            <h1 class="section-title height-item"  >
+              {{ item.details }}
+            </h1>
+            <p>
+              {{ item.description }}
+            </p>
+          </div>
+          <ul class="ltn__list-item-half clearfix">
+            <li
+              *ngFor="let product of products"
+              (click)="displayProduct(product)"
+              role="button"
+            >
+              <i class="fa fa-check" aria-hidden="true"></i>
+              {{ product.name }}
+            </li>
+          </ul>
+          <div class="btn-wrapper animated">
+            <a
+              href="/produits"
+              class="ltn__secondary-color text-uppercase text-decoration-underline"
+              >Voir les produits</a
+            >
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 </div>

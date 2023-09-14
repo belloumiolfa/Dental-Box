@@ -14,7 +14,7 @@
           </p>
           <div class="footer-address">
             <ul>
-              <li>
+              <!--  <li>
                 <div class="footer-address-icon">
                   <i class="icon-placeholder"></i>
                 </div>
@@ -24,7 +24,7 @@
                     Tunis CP : 2092
                   </p>
                 </div>
-              </li>
+              </li> -->
               <li>
                 <div class="footer-address-icon">
                   <i class="icon-call"></i>
@@ -88,14 +88,10 @@
           <div class="footer-menu">
             <ul>
               <li>
-                <a href="/services/vente-equipements"
-                  >Vente d'équipements
-                </a>
+                <a href="/services/vente-equipements">Vente d'équipements </a>
               </li>
               <li>
-                <a href="/services/consception-guide"
-                  >Conception des guides  </a
-                >
+                <a href="/services/consception-guide">Conception des guides </a>
               </li>
               <li>
                 <a href="/services/scan-numerique"
@@ -124,7 +120,7 @@
             jour par e-mail.
           </p>
           <div class="footer-newsletter">
-            <form [formGroup]="subscribeForm"  (ngSubmit)="onSubmit($event)">
+            <form [formGroup]="subscribeForm" (ngSubmit)="onSubmit($event)">
               <input type="email" name="email" placeholder="Email*" />
               <div class="btn-wrapper">
                 <button class="theme-btn-1 btn" type="submit">

@@ -1,31 +1,10 @@
 type Products = Array<any>;
 
 export const products: Products = [
-  /**
- *
- *  prefered_im   images for the prefered products,
-    modal_im    images for the modals,
-    banner_img    images to display on last, trend section ,    imag    images for the product item at the shop
-*/
   /* -----------------------------------------------------------
   kit
   --------------------------------------------------------------*/
 
-  /*  {
-   id: 'kit1',
-    name: 'Kit Foret VERSAH',
-    details: '',
-    description: '',
-    quantity:'',
-    price: '800.000',
-    image: 'versah.png',
-    trend: false,
-    popular: false,
-    prefered: false,
-    last: false,
-    rating: '',
-    category: 'Kit',
-  }, */
   {
     id: 'kit2',
     name: 'Kit implantologie ',
@@ -78,7 +57,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: '***',
-    image: 'empty.png',
+    image: 'kit Osteotomes.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -173,7 +152,6 @@ export const products: Products = [
     quantity: '0.5g = 0.5cc',
     price: '152.500',
     image: 'poresorb1.png',
-
     trend: false,
     popular: false,
     prefered: false,
@@ -219,7 +197,6 @@ export const products: Products = [
     quantity: '0,5g = 0,9cc',
     price: '280.000',
     image: 'SmartBone.png',
-
     trend: false,
     popular: false,
     prefered: false,
@@ -235,7 +212,6 @@ export const products: Products = [
     quantity: '1g = 1,8cc',
     price: '410.000',
     image: 'SmartBone.png',
-
     trend: false,
     popular: false,
     prefered: false,
@@ -251,7 +227,6 @@ export const products: Products = [
     quantity: '1g = 2.5cc',
     price: '485.000',
     image: 'SmartBone.png',
-
     trend: false,
     popular: false,
     prefered: false,
@@ -329,7 +304,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: ' *** ',
-    image: 'empty.png',
+    image: 'lames bistouri.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -337,21 +312,7 @@ export const products: Products = [
     rating: '',
     category: 'Instrument',
   },
-  {
-    id: 'instr',
-    name: 'Pinces portes aiguilles',
-    details: '',
-    description: '',
-    quantity: '',
-    price: ' *** ',
-    image: 'empty.png',
-    trend: false,
-    popular: true,
-    prefered: false,
-    last: false,
-    rating: '',
-    category: 'Instrument',
-  },
+
   {
     id: 'instr',
     name: 'Pince porte aiguille Castroviejo droite',
@@ -399,12 +360,12 @@ export const products: Products = [
   },
   {
     id: 'instr',
-    name: 'Décolleur',
+    name: 'Micro Décolleur',
     details: '',
     description: '',
     quantity: '',
     price: '50.000',
-    image: 'empty.png',
+    image: 'micro décolleur.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -473,6 +434,21 @@ export const products: Products = [
     rating: '',
     category: 'Instrument',
   },
+  /*  {
+    id: 'instr',
+    name: 'Curettes Lucas Serrated tip',
+    details: '',
+    description: '',
+    quantity: '',
+    price: '45.000',
+    image: 'lucas.png',
+    trend: false,
+    popular: false,
+    prefered: false,
+    last: false,
+    rating: '',
+    category: 'Instrument',
+  }, */
 
   {
     id: 'instr',
@@ -496,7 +472,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: '60.000',
-    image: 'empty.png',
+    image: 'cisseaux-grance.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -506,7 +482,7 @@ export const products: Products = [
   },
   {
     id: 'instr',
-    name: 'Goldmann Fox  double courbure',
+    name: 'Goldmann Fox double courbure',
     details: '',
     description: '',
     quantity: '',
@@ -594,6 +570,7 @@ export const products: Products = [
     rating: '',
     category: 'Instrument',
   },
+
   {
     id: 'instr',
     name: 'Précelle de Brown',
@@ -601,7 +578,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: '50.000',
-    image: 'empty.png',
+    image: 'Précelles brown.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -639,6 +616,21 @@ export const products: Products = [
     rating: '',
     category: 'Instrument',
   },
+  /*  {
+    id: 'instr',
+    name: 'Précelles Adson',
+    details: '',
+    description: '',
+    quantity: '',
+    price: '50.000',
+    image: 'Précelle Adson.png',
+    trend: false,
+    popular: false,
+    prefered: false,
+    last: false,
+    rating: '',
+    category: 'Instrument',
+  }, */
   {
     id: 'instr',
     name: 'Précelles Adson  16 cm avec griffes',
@@ -646,7 +638,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: '50.000',
-    image: 'empty.png',
+    image: 'Précelle Adson.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -676,7 +668,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: '50.000',
-    image: 'empty.png',
+    image: 'fouloir.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -751,7 +743,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: '50.000',
-    image: 'empty.png',
+    image: 'porte micro.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -766,7 +758,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: '1000.000',
-    image: 'empty.png',
+    image: 'cassette-pinse.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -781,7 +773,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: '50.000',
-    image: 'empty.png',
+    image: 'maillet.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -794,7 +786,7 @@ export const products: Products = [
   --------------------------------------------------------------*/
   {
     id: 'equi1p',
-    name: "Moteur d'implant ",
+    name: "Moteur d'implant Woodpecker ",
     details: '',
     description: '',
     quantity: '',
@@ -810,7 +802,7 @@ export const products: Products = [
   {
     id: 'equip2',
     name: "Contre angle pour moteur d'impant",
-    details: '',
+    details: 'Woodpecker  avec LED ou SANS LED ',
     description: '',
     quantity: '',
     price: ' *** ',
@@ -839,7 +831,7 @@ export const products: Products = [
   },
   {
     id: 'equip4',
-    name: 'scanner intraoral FUSSEN S6000 ',
+    name: 'Scanner intraoral   ',
     details: 'Scanner inraoral Fussen S6000',
     description: '',
     quantity: '',
@@ -889,7 +881,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: '750.000',
-    image: 'empty.png',
+    image: 'coxo fibré.png',
     trend: false,
     popular: false,
     prefered: false,
@@ -935,10 +927,10 @@ export const products: Products = [
   --------------------------------------------------------------*/
   {
     id: 'conso',
-    name: "5 Kit d'irrigation universels",
-    details: '',
+    name: "Kit d'irrigation universels",
+    details: 'Pour moteurs types NSK, Woodpecker',
     description: '',
-    quantity: '',
+    quantity: '5 Kits',
     price: '100.000',
     image: 'irrigation-universels5.png',
     trend: false,
@@ -950,10 +942,10 @@ export const products: Products = [
   },
   {
     id: 'conso',
-    name: "5 Kit d'irrigation pour moteurs d'implants Bien Air",
-    details: '',
+    name: "Kit d'irrigation ",
+    details: "Pour moteurs d'implants Bien Air",
     description: '',
-    quantity: '',
+    quantity: '5 Kits',
     price: '150.000',
     image: 'irrigation-bien-air5.png',
     trend: false,
@@ -963,27 +955,13 @@ export const products: Products = [
     rating: '',
     category: 'Consommable',
   },
+
   {
     id: 'conso',
-    name: "Kit d'irrigation pour moteur d'implant WH",
-    details: '',
+    name: 'Boite de 500 enveloppes  ',
+    details: ' Pour plaques phosphores Taille 1 & 2',
     description: '',
-    quantity: '',
-    price: '100.000',
-    image: 'empty.png',
-    trend: false,
-    popular: false,
-    prefered: false,
-    last: false,
-    rating: '',
-    category: 'Consommable',
-  },
-  {
-    id: 'conso',
-    name: 'Boite de 500 enveloppes Taille 1  +2 ',
-    details: '',
-    description: '',
-    quantity: '',
+    quantity: '500 enveloppes',
     price: '250.000',
     image: 'enveloppes-taille1+2.png',
     trend: false,
@@ -1007,12 +985,11 @@ export const products: Products = [
     last: false,
     rating: '',
     category: 'Consommable',
-  },
+  } /* Les visuels vous montrent chaque procédure de la chirurgie implantaire, grâce à des programmes pré-enregistrés et modifiables. Doté d'un grand écran pour un affichage plus clair et rend son utilisation simple avec ou sans gants. De plus, la surface en verre est facile à nettoyer pour une zone de traitement sécurisée. */,
   {
     id: 'conso',
-    name: "1 Kit d'irrigation pour moteurs d'implants Bien Air",
-    details:
-      " Les visuels vous montrent chaque procédure de la chirurgie implantaire, grâce à des programmes pré-enregistrés et modifiables. Doté d'un grand écran pour un affichage plus clair et rend son utilisation simple avec ou sans gants. De plus, la surface en verre est facile à nettoyer pour une zone de traitement sécurisée.",
+    name: "1 Kit d'irrigation ",
+    details: "Pour moteurs d'implants Bien Air ",
     description: '',
     quantity: '',
     price: '40.000',
@@ -1046,7 +1023,7 @@ export const products: Products = [
     description: '',
     quantity: '',
     price: '***',
-    image: 'empty.png',
+    image: 'imprimante.jpg',
     trend: false,
     popular: false,
     prefered: true,
@@ -1056,7 +1033,7 @@ export const products: Products = [
   },
   {
     id: ' ',
-    name: 'Wash and cure',
+    name: 'Wash & cure',
     details: 'ELEGOO Mercury XS Bundle Washing & Curing Station',
     description: '',
     quantity: '',

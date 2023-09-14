@@ -1,22 +1,26 @@
 <app-slider-area></app-slider-area>
-<app-category></app-category>
-<app-presentation></app-presentation>
+<!-- <app-category></app-category>
+ --><app-presentation
+></app-presentation>
 
-<app-banner-area (productEvent)="openModal($event)"
+<app-banner-area
+  (productEvent)="openModal($event)"
   title=""
   imgSize="banner_img"
   sliderType="ltn__product-slider-one-active"
   [products]="lastProducts"
 ></app-banner-area>
 
-<app-banner-area (productEvent)="openModal($event)"
+<app-banner-area
+  (productEvent)="openModal($event)"
   title="Produits populaires"
   imgSize="item_img"
   sliderType="ltn__product-slider-item-four-active"
   [products]="popularProducts"
 ></app-banner-area>
 
-<app-banner-area (productEvent)="openModal($event)"
+<app-banner-area
+  (productEvent)="openModal($event)"
   title="Derniers produits"
   imgSize="banner_img"
   sliderType="ltn__product-slider-one-active"
@@ -25,7 +29,8 @@
 
 <app-prefered-section [products]="preferedProducts"></app-prefered-section>
 
-<app-banner-area (productEvent)="openModal($event)"
+<app-banner-area
+  (productEvent)="openModal($event)"
   title="Produits tendance"
   imgSize="banner_img"
   sliderType="ltn__product-slider-one-active"

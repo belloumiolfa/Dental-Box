@@ -613,7 +613,7 @@
                     settings: {
                         arrows: false,
                         dots: true,
-                        slidesToShow: 3,
+                        slidesToShow: 2,
                         slidesToScroll: 1
                     }
                 },
@@ -622,7 +622,7 @@
                     settings: {
                         arrows: false,
                         dots: true,
-                        slidesToShow: 2,
+                        slidesToShow: 1,
                         slidesToScroll: 1
                     }
                 },
@@ -631,7 +631,7 @@
                     settings: {
                         arrows: false,
                         dots: true,
-                        slidesToShow: 2,
+                        slidesToShow:1 ,
                         slidesToScroll: 1
                     }
                 }

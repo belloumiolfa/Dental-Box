@@ -21,12 +21,12 @@
                     href="#liton_product_grid"
                     ><i class="fas fa-th-large"></i
                   ></a>
-                  <a
+                <!--   <a
                     data-bs-toggle="tab"
                     href="#liton_product_list"
                     (click)="displaying('liton_product_list')"
                     ><i class="fas fa-list"></i
-                  ></a>
+                  ></a> -->
                 </div>
               </div>
             </li>
@@ -47,21 +47,21 @@
             *ngIf="displayView === 'liton_product_grid'"
             id="liton_product_grid"
             [displayView]="'ltn__product-grid-view'"
-            [displayItem]="'col-xl-4 col-sm-6 col-6'"
+            [displayItem]="'col-xl-4  col-md-6 col-sm-12'"
             [products]="productsByCategory"
             (productEvent)="openModal($event)"
             (countEvent)="counting($event)"
           ></app-tab-content>
 
-          <app-tab-content
+        <!--   <app-tab-content
             *ngIf="displayView === 'liton_product_list'"
             id="liton_product_list"
             [displayView]="'ltn__product-list-view'"
-            [displayItem]="'col-xl-12 col-sm-12 col-12'"
+            [displayItem]="'col-12'"
             [products]="productsByCategory"
             (productEvent)="openModal($event)"
             (countEvent)="counting($event)"
-          ></app-tab-content>
+          ></app-tab-content> -->
         </div>
       </div>
       <div class="col-lg-4">
